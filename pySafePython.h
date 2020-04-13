@@ -1,5 +1,5 @@
 //
-// Copyright 2016 Pixar
+// Copyright 2020 Pixar
 //
 // Licensed under the Apache License, Version 2.0 (the "Apache License")
 // with the following modification; you may not use this file except in
@@ -21,4 +21,14 @@
 // KIND, either express or implied. See the Apache License for the specific
 // language governing permissions and limitations under the Apache License.
 //
-#include "pxr/base/tf/traits.h"
+#ifndef PXR_BASE_TF_PY_SAFE_PYTHON_H
+#define PXR_BASE_TF_PY_SAFE_PYTHON_H
+
+/// \file tf/pySafePython.h
+/// Intended to replace a direct include of Python.h, which causes several
+/// build problems with certain configurations and platforms (e.g., debug 
+/// builds on Windows)
+
+#include <boost/python/detail/wrap_python.hpp>
+
+#endif // PXR_BASE_TF_PY_SAFE_PYTHON_H
