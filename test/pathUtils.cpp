@@ -26,10 +26,10 @@ TF_NAMESPACE_USING_DIRECTIVE
 
 namespace {
 #if defined(ARCH_OS_WINDOWS)
-const char* knownDirPath = "c:\\Windows";
-const char* knownFilePath = "c:\\Windows\\System32\\notepad.exe";
-const char* knownFilePath2 = "c:\\.\\Windows\\.\\..\\Windows\\System32\\notepad.exe";
-const char* knownNoSuchPath = "c:\\nosuch";
+const char* knownDirPath = "C:\\Windows";
+const char* knownFilePath = "C:\\Windows\\System32\\notepad.exe";
+const char* knownFilePath2 = "C:\\.\\Windows\\.\\..\\Windows\\System32\\notepad.exe";
+const char* knownNoSuchPath = "C:\\nosuch";
 #elif defined(ARCH_OS_DARWIN)
 const char* knownDirPath = "/private/etc";
 const char* knownFilePath = "/private/etc/passwd";
@@ -128,7 +128,7 @@ TestTfRealPath()
         // the current directory.
         ::SetCurrentDirectory("b");
         string thissubdir = thisdir;
-        thissubdir += "/subdir";
+        thissubdir += "\\subdir";
         TF_AXIOM(TfRealPath(".") == thissubdir);
         ::SetCurrentDirectory("..");
         // Then from outside the directory, validate that the more indirect
