@@ -274,7 +274,8 @@ TfSymlink(string const& src, string const& dst)
 #if defined(ARCH_OS_WINDOWS)
     if (CreateSymbolicLinkW(ArchWindowsUtf8ToUtf16(dst).c_str(),
                             ArchWindowsUtf8ToUtf16(src).c_str(),
-                            TfIsDir(src) ? SYMBOLIC_LINK_FLAG_DIRECTORY : 0)) {
+                            TfIsDir(src, /*resolveSymlinks=*/true)
+                                ? SYMBOLIC_LINK_FLAG_DIRECTORY : 0)) {
         return true;
     }
 
