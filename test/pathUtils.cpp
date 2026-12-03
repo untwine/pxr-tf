@@ -132,8 +132,7 @@ TestTfRealPath()
         TF_AXIOM(TfRealPath(".") == thissubdir);
         ::SetCurrentDirectory("..");
         // Then from outside the directory, validate that the more indirect
-        // symlink (d->c->b->subdir) also resolves properly. We can't actually
-        // "cd" to "d", because it isn't configured as a "directory" symlink.
+        // symlink (d->c->b->subdir) also resolves properly.
         string testsubdir = thisdir;
         testsubdir += "/d";
         TF_AXIOM(TfRealPath(testsubdir) == thissubdir);
