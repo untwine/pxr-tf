@@ -1,0 +1,15 @@
+name: probe-macos
+
+# Temporary, on the probe-macos branch only: measures how long a macOS ARM runner takes to start.
+on:
+  push:
+    branches: [ probe-macos ]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: macos-15
+    steps:
+      - run: sw_vers && uname -m

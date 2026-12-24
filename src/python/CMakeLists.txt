@@ -113,12 +113,3 @@ install(
     FILES __init__.py
     DESTINATION ${CMAKE_INSTALL_PYTHON_LIBDIR}/pxr/Tf
 )
-
-if(SKBUILD)
-    # Every pxr-* wheel with bindings depends on pxr-tf, so only it installs pxr/__init__.py.
-    install(
-        FILES ${PROJECT_SOURCE_DIR}/cmake/pxr_init.py
-        DESTINATION ${CMAKE_INSTALL_PYTHON_LIBDIR}/pxr
-        RENAME __init__.py
-    )
-endif()
