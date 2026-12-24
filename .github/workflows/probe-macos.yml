@@ -10,6 +10,6 @@ permissions:
 
 jobs:
   probe:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - run: sw_vers && uname -m
